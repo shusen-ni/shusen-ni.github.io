@@ -838,6 +838,21 @@ a:hover {
   color: var(--muted);
 }
 
+:is(.project, .featured-experience) .meta-line {
+  align-items: baseline;
+}
+
+:is(.project, .featured-experience) .meta-line > span {
+  font-size: 1.25rem;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+
+.project h3 {
+  font-size: 1.375rem;
+  text-wrap: balance;
+}
+
 .conference-list p,
 .timeline-item p,
 .mentoring-list p,
@@ -1089,6 +1104,10 @@ a:hover {
 }
 
 @container (max-width: 36rem) {
+  :is(.project, .featured-experience) .meta-line > span {
+    font-size: 1.1875rem;
+  }
+
   .publication {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
