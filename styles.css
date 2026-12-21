@@ -808,11 +808,6 @@ a:hover {
   text-align: center;
 }
 
-.project-figure figcaption a {
-  margin-left: 0.45em;
-  white-space: nowrap;
-}
-
 .mentoring-list .mentee-affiliation {
   margin: -2px 0 9px;
   line-height: 1.45;
