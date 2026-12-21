@@ -686,8 +686,15 @@ a:hover {
 .meta-line time,
 .project .role-line time {
   flex: none;
-  font-weight: 500;
   color: var(--muted);
+}
+
+.meta-line time {
+  font-weight: 500;
+}
+
+.project .role-line time {
+  font-weight: 600;
 }
 
 .project {
