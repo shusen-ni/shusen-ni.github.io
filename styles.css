@@ -429,7 +429,7 @@ a:hover {
 
 .degree-heading p {
   color: var(--muted);
-  font: 1rem/1.5 var(--font-ui);
+  font: 600 1rem/1.5 var(--font-ui);
   font-variant-numeric: tabular-nums;
 }
 
