@@ -725,8 +725,9 @@ a:hover {
 }
 
 .publication {
+  --thumb-width: clamp(220px, 19vw, 248px);
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: var(--thumb-width) minmax(0, 1fr);
   gap: 24px;
   align-items: start;
   padding: 20px 0;
@@ -740,7 +741,7 @@ a:hover {
 .pub-thumb {
   position: relative;
   display: block;
-  width: 220px;
+  width: var(--thumb-width);
   height: 146px;
   margin: 0;
   overflow: hidden;
@@ -787,7 +788,13 @@ a:hover {
 }
 
 .pub-preview {
+  height: auto;
   cursor: zoom-in;
+}
+
+.pub-preview img {
+  height: auto;
+  padding: 24px 2px 2px;
 }
 
 .pub-preview:hover,
@@ -810,7 +817,7 @@ a:hover {
 }
 
 .publication-citation .pub-doi {
-  margin-bottom: 0;
+  margin-bottom: 12px;
   font-size: 1.0625rem;
   color: var(--muted);
   overflow-wrap: anywhere;
@@ -1485,8 +1492,9 @@ a:hover {
     height: 180px;
   }
 
-  .pub-preview img {
-    padding: 24px 5px 12px;
+  .pub-preview {
+    height: auto;
+    justify-self: center;
   }
 
   .meta-line {
