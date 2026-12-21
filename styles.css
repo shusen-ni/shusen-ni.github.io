@@ -853,6 +853,22 @@ a:hover {
   text-wrap: balance;
 }
 
+.project .meta-line > .project-funder {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.project .title-phrase {
+  hyphens: none;
+}
+
+@container (min-width: 39rem) {
+  .project .title-phrase {
+    display: inline-block;
+    max-width: 100%;
+  }
+}
+
 .conference-list p,
 .timeline-item p,
 .mentoring-list p,
