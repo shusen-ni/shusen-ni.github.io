@@ -11,6 +11,14 @@ const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 const menuButton = document.querySelector(".menu-toggle");
 const topbar = document.querySelector(".topbar-inner");
 
+// A failed network request does not trigger <picture>'s format fallback.
+// Remove the AVIF source once so the browser can load the smaller JPEG instead.
+for (const img of document.querySelectorAll(".project-figure picture img")) {
+  const useJpeg = () => img.parentElement.querySelector("source")?.remove();
+  if (img.complete && !img.naturalWidth) useJpeg();
+  else img.addEventListener("error", useJpeg, { once: true });
+}
+
 if (menuButton && topbar) {
   topbar.classList.add("has-menu");
   const menuIsOpen = () => menuButton.getAttribute("aria-expanded") === "true";
