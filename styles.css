@@ -344,7 +344,7 @@ a:hover {
 }
 
 .profile-details p + p {
-  margin-top: 8px;
+  margin-top: 5px;
 }
 
 .profile-details p strong {
@@ -1057,7 +1057,7 @@ a:hover {
 /* Respond to the width available beside the profile. */
 /* Justify prose only when the reading column has room for natural word spacing. */
 @container (min-width: 40rem) {
-  .profile-details p + p,
+  .profile-details p,
   .section .helper-text,
   .news-list li,
   .detail-list li,
@@ -1068,8 +1068,8 @@ a:hover {
     text-wrap: pretty;
   }
 
-  .profile-details p:first-of-type {
-    text-wrap: balance;
+  .profile-details p strong {
+    display: inline;
   }
 }
 
