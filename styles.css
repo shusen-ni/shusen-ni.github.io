@@ -678,10 +678,8 @@ a:hover {
   padding: 4px;
 }
 
-.pub-thumb span {
-  position: absolute;
-  top: 7px;
-  left: 7px;
+.pub-thumb span,
+.pub-index {
   min-width: 34px;
   border-radius: 4px;
   background: color-mix(in srgb, var(--accent-strong) 88%, #000000);
@@ -693,6 +691,40 @@ a:hover {
   padding: 6px 7px;
   text-align: center;
   box-shadow: 0 5px 12px rgba(15, 23, 42, 0.22);
+}
+
+.pub-thumb span {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+}
+
+.publication.publication-citation {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  scroll-margin-top: 90px;
+}
+
+.publication-citation :is(h3, .venue) {
+  text-wrap: balance;
+}
+
+.pub-index {
+  color: #fff;
+  background: var(--summary-bar);
+}
+
+.publication-citation p {
+  margin-bottom: 5px;
+  line-height: 1.45;
+}
+
+.publication-citation .pub-doi {
+  margin-bottom: 0;
+  font: 1rem/1.45 var(--font-ui);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  user-select: all;
 }
 
 .pub-thumb--label {
