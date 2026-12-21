@@ -317,7 +317,7 @@ a:hover {
   margin: 0;
 }
 
-/* Biography, education and recognition */
+/* Biography, research interests and education */
 .academic-overview {
   margin-bottom: 42px;
 }
@@ -503,73 +503,6 @@ a:hover {
   white-space: nowrap;
 }
 
-.recognition-columns {
-  display: grid;
-  grid-template-columns: 45% minmax(0, 1fr);
-}
-
-.recognition-columns > div + div {
-  padding-left: 6%;
-  border-left: 1px solid var(--line);
-}
-
-.recognition-columns h3 {
-  font-size: 1.1875rem;
-  margin-bottom: 12px;
-}
-
-.recognition-columns a {
-  color: var(--text);
-  text-decoration-color: var(--accent);
-  text-underline-offset: 4px;
-}
-
-.recognition-columns a:hover {
-  color: var(--accent);
-}
-
-.honor-links span,
-.paper-totals span {
-  color: inherit;
-  font: 600 1em/1.45 "Segoe UI Semibold", var(--font-ui);
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.paper-totals {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 16px;
-}
-
-.paper-totals a {
-  display: flex;
-  flex-direction: column;
-}
-
-.paper-totals strong {
-  font-size: 2.35rem;
-  font-weight: 400;
-  line-height: 1.1;
-  color: var(--accent);
-  font-variant-numeric: lining-nums;
-  margin-bottom: 3px;
-}
-
-.paper-totals span {
-  display: block;
-  margin-top: 3px;
-  font-size: 1.03125rem;
-}
-
-.honor-links a {
-  display: grid;
-  grid-template-columns: 11.5rem minmax(0, 1fr);
-  gap: 0 12px;
-  align-items: baseline;
-  line-height: 1.45;
-  padding-block: 4px;
-}
-
 @container (max-width: 48rem) {
   .degree-info > span {
     display: block;
@@ -577,20 +510,6 @@ a:hover {
 
   .degree-info > span::before {
     content: none;
-  }
-
-  .recognition-columns {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-
-  .recognition-columns > div + div {
-    padding-left: 0;
-    border: 0;
-  }
-
-  .paper-totals {
-    gap: 12px 28px;
   }
 }
 
@@ -622,41 +541,6 @@ a:hover {
 
   .academic-overview section + section {
     margin-top: 28px;
-  }
-}
-
-@container (max-width: 25rem) {
-  .honor-links a {
-    grid-template-columns: 1fr;
-    padding-block: 5px;
-  }
-
-  .paper-totals {
-    gap: 12px;
-  }
-
-  .paper-totals strong {
-    font-size: 1.75rem;
-  }
-}
-
-@container (max-width: 21.5rem) {
-  .paper-totals {
-    flex-direction: column;
-  }
-
-  .paper-totals a {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 10px;
-  }
-
-  .paper-totals strong {
-    min-width: 1.25rem;
-  }
-
-  .paper-totals span {
-    margin-left: calc(1.25rem + 10px);
   }
 }
 
