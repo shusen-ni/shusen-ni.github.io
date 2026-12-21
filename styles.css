@@ -592,6 +592,10 @@ a:hover {
 .pub-thumb span {
   position: absolute;
   inset: 4px auto auto 4px;
+}
+
+.pub-thumb span,
+.pub-id {
   padding: 3px 6px;
   border-radius: 3px;
   color: white;
@@ -655,8 +659,26 @@ a:hover {
   padding: 3px 8px;
 }
 
+.publication.compact-publication,
+.conference-list article {
+  display: grid;
+  grid-template-columns: 2.375rem minmax(0, 1fr);
+  gap: 0 0.75rem;
+  align-items: start;
+}
+
+.pub-id {
+  grid-area: 1 / 1;
+  margin-top: 0.1875rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.conference-list article > :not(.pub-id) {
+  grid-column: 2;
+}
+
 .compact-publication {
-  grid-template-columns: minmax(0, 1fr);
   padding-bottom: 4px;
 }
 
