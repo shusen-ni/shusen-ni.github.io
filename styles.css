@@ -14,9 +14,7 @@
   --summary-bar: #14569f;
   --input-bg: #ffffff;
   --shadow: 0 10px 28px rgba(63, 81, 181, 0.14);
-  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-reading: Georgia, "Times New Roman", Times, serif;
-  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-site: "Times New Roman", Times, "Liberation Serif", "Noto Serif", serif;
   color-scheme: light;
 }
 
@@ -51,9 +49,16 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-ui);
+  font-family: var(--font-site);
   font-size: 17px;
   line-height: 1.7;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }
 
 a {
@@ -87,9 +92,8 @@ a:hover {
 .site-name,
 .sidebar h1 {
   color: var(--heading);
-  font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
 }
 
 .site-name {
@@ -114,8 +118,7 @@ a:hover {
 
 .main-nav a {
   color: var(--muted);
-  font-size: 0.9375rem;
-  font-weight: 500;
+  font-size: 1.0625rem;
   text-underline-offset: 7px;
 }
 
@@ -207,7 +210,7 @@ a:hover {
 .position,
 .institution {
   margin: 0;
-  font-size: 1.0625rem;
+  font-size: 1.1875rem;
   line-height: 1.55;
 }
 
@@ -219,7 +222,7 @@ a:hover {
   margin: 16px auto 0;
   max-width: 238px;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.55;
   text-wrap: balance;
 }
@@ -236,7 +239,7 @@ a:hover {
   gap: 7px;
   align-items: center;
   min-height: 38px;
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 600;
 }
 
@@ -250,8 +253,7 @@ a:hover {
 }
 
 .content {
-  font-family: var(--font-reading);
-  font-size: 19px;
+  font-size: 1.1875rem;
   line-height: 1.65;
   min-width: 0;
 }
@@ -273,8 +275,10 @@ a:hover {
   align-items: center;
   gap: 18px;
   color: var(--heading);
-  font: 600 clamp(1.65rem, 2.4vw, 2rem)/1.22 var(--font-display);
-  letter-spacing: -0.025em;
+  font-size: clamp(1.65rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
   margin: 0 0 16px;
   text-wrap: balance;
 }
@@ -290,8 +294,7 @@ a:hover {
 .section h3 {
   margin: 0 0 8px;
   color: var(--text);
-  font-family: var(--font-ui);
-  font-size: 21px;
+  font-size: 1.3125rem;
   font-weight: 600;
   line-height: 1.38;
 }
@@ -308,7 +311,8 @@ a:hover {
 .academic-overview {
   container-type: inline-size;
   margin-bottom: 42px;
-  font: 1.0625rem/1.55 var(--font-ui);
+  font-size: 1.125rem;
+  line-height: 1.55;
 }
 
 .academic-overview :is(h3, p, ul) {
@@ -325,7 +329,8 @@ a:hover {
 }
 
 .profile-details p {
-  font: 1.1875rem/1.6 var(--font-reading);
+  font-size: 1.1875rem;
+  line-height: 1.6;
   text-wrap: pretty;
 }
 
@@ -339,7 +344,6 @@ a:hover {
   grid-template-rows: repeat(3, auto);
   gap: 8px 32px;
   margin-top: 18px;
-  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -405,10 +409,9 @@ a:hover {
 }
 
 .academic-overview h3 {
-  font-size: 1.1875rem;
+  font-size: 1.3125rem;
   font-weight: 600;
   line-height: 1.38;
-  letter-spacing: -0.012em;
   color: var(--heading);
 }
 
@@ -416,14 +419,17 @@ a:hover {
 .honor-links span,
 .paper-totals span {
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
 
 .degree .degree-info,
 .degree .degree-honors {
   margin-top: 4px;
-  font-size: 1rem;
+}
+
+.degree .degree-honors {
+  font-size: 1.0625rem;
 }
 
 .degree-info > span,
@@ -434,7 +440,7 @@ a:hover {
 .degree-info > span::before,
 .degree-honors li + li::before {
   content: "·";
-  margin-inline: 0.35em 0.55em;
+  margin-inline: 0.2em 0.45em;
   color: var(--muted);
 }
 
@@ -444,6 +450,7 @@ a:hover {
   white-space: nowrap;
 }
 
+.degree-info a,
 .fellow {
   white-space: nowrap;
 }
@@ -459,7 +466,7 @@ a:hover {
 }
 
 .recognition-columns h3 {
-  font-size: 1.0625rem;
+  font-size: 1.1875rem;
   margin-bottom: 12px;
 }
 
@@ -482,11 +489,12 @@ a:hover {
 .paper-totals a {
   display: flex;
   flex-direction: column;
-  font-size: 1rem;
 }
 
 .paper-totals strong {
-  font: 400 2.35rem/1.1 var(--font-reading);
+  font-size: 2.35rem;
+  font-weight: 400;
+  line-height: 1.1;
   color: var(--accent);
   font-variant-numeric: lining-nums;
   margin-bottom: 3px;
@@ -495,7 +503,6 @@ a:hover {
 .paper-totals span {
   display: block;
   margin-top: 3px;
-  font-size: 0.875rem;
 }
 
 .honor-links a {
@@ -503,7 +510,6 @@ a:hover {
   grid-template-columns: 9.5rem 1fr;
   gap: 0 12px;
   align-items: baseline;
-  font-size: 1rem;
   line-height: 1.45;
   padding-block: 4px;
 }
@@ -554,6 +560,10 @@ a:hover {
     display: block;
   }
 
+  .degree .degree-info {
+    font-size: 1.0625rem;
+  }
+
   .degree-info > span::before {
     content: none;
   }
@@ -586,7 +596,8 @@ a:hover {
   }
 
   .degree-heading h3 {
-    font-size: 1.125rem;
+    font-size: 1.1875rem;
+    text-wrap: balance;
   }
 
   .academic-overview section + section {
@@ -715,8 +726,7 @@ a:hover {
   border-radius: 4px;
   background: color-mix(in srgb, var(--accent-strong) 88%, #000000);
   color: #ffffff;
-  font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: 0.875rem;
   font-weight: 800;
   line-height: 1;
   padding: 6px 7px;
@@ -752,7 +762,7 @@ a:hover {
 
 .publication-citation .pub-doi {
   margin-bottom: 0;
-  font: 1rem/1.45 var(--font-ui);
+  font-size: 1.0625rem;
   color: var(--muted);
   overflow-wrap: anywhere;
   user-select: all;
@@ -815,8 +825,7 @@ a:hover {
   flex-wrap: wrap;
   gap: 7px;
   margin: -8px 0 0;
-  font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: 0.875rem;
   line-height: 1.3;
 }
 
@@ -835,7 +844,6 @@ a:hover {
 .pub-group-heading {
   margin: 30px 0 8px;
   color: var(--accent-strong);
-  font-family: var(--font-ui);
   font-size: 20px;
   font-weight: 700;
 }
@@ -862,7 +870,6 @@ a:hover {
 .role-line {
   margin: -2px 0 8px !important;
   color: var(--accent-strong) !important;
-  font-family: var(--font-ui);
   font-size: 18px !important;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -913,8 +920,7 @@ a:hover {
 .project-figure figcaption {
   margin-top: 8px;
   color: var(--faint);
-  font-family: var(--font-ui);
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 1.45;
   text-align: center;
 }
@@ -954,7 +960,6 @@ a:hover {
 
 .mentee-details dt {
   color: var(--text);
-  font-family: var(--font-ui);
   font-weight: 700;
 }
 
@@ -984,7 +989,6 @@ a:hover {
   border-radius: 5px;
   background: var(--accent-wash);
   color: var(--text);
-  font-family: var(--font-ui);
   font-size: 21px;
   font-weight: 700;
   line-height: 1.2;
@@ -1033,8 +1037,7 @@ a:hover {
   gap: 18px;
   margin-bottom: 7px;
   color: var(--accent-strong);
-  font-family: var(--font-ui);
-  font-size: 15px;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -1097,7 +1100,7 @@ a:hover {
 .award-list .award-issuer {
   margin-bottom: 13px;
   color: var(--muted);
-  font-size: 15.5px;
+  font-size: 1rem;
   line-height: 1.38;
 }
 
@@ -1108,8 +1111,7 @@ a:hover {
   gap: 7px 14px;
   margin-top: auto;
   color: var(--faint);
-  font-family: var(--font-ui);
-  font-size: 14.5px;
+  font-size: 1rem;
   line-height: 1.35;
 }
 
@@ -1175,7 +1177,6 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 20px;
-  font-family: var(--font-ui);
   font-size: 17px;
   font-weight: 700;
   overflow-wrap: anywhere;
@@ -1196,7 +1197,6 @@ a:hover {
   display: grid;
   gap: 6px;
   color: var(--text);
-  font-family: var(--font-ui);
   font-size: 16px;
   font-weight: 500;
 }
