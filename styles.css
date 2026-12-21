@@ -738,20 +738,21 @@ a:hover {
   margin-bottom: 7px;
   font: 700 var(--entry-title-size)/1.32 var(--font-ui);
   color: var(--accent-strong);
+  text-wrap: balance;
 }
 
 .project-funder,
 .project h3 {
-  text-wrap: balance;
   letter-spacing: -0.01em;
-}
-
-.project .title-phrase {
   hyphens: none;
 }
 
+.project h3 {
+  text-wrap: wrap;
+}
+
 @container (min-width: 39rem) {
-  .project .title-phrase {
+  .project-funder .title-phrase {
     display: inline-block;
     max-width: 100%;
   }
