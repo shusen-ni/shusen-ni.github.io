@@ -838,18 +838,29 @@ a:hover {
   color: var(--muted);
 }
 
-:is(.project, .featured-experience) .meta-line {
+.project {
+  --entry-title-size: 1.375rem;
+}
+
+.timeline-item {
+  --entry-title-size: 1.3125rem;
+}
+
+:is(.project, .timeline-item) .meta-line {
   align-items: baseline;
 }
 
-:is(.project, .featured-experience) .meta-line > span {
-  font-size: 1.25rem;
+:is(.project, .timeline-item) .meta-line > span,
+:is(.project, .timeline-item) > h3 {
+  font-size: var(--entry-title-size);
+}
+
+:is(.project, .timeline-item) .meta-line > span {
   line-height: 1.32;
   text-wrap: balance;
 }
 
 .project h3 {
-  font-size: 1.375rem;
   text-wrap: balance;
 }
 
@@ -1120,10 +1131,6 @@ a:hover {
 }
 
 @container (max-width: 36rem) {
-  :is(.project, .featured-experience) .meta-line > span {
-    font-size: 1.1875rem;
-  }
-
   .publication {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
@@ -1313,10 +1320,13 @@ a:hover {
   }
 
   .pub-body h3,
-  .conference-list h3,
-  .project h3,
-  .timeline-item h3 {
+  .conference-list h3 {
     font-size: 1.1875rem;
+  }
+
+  .project,
+  .timeline-item {
+    --entry-title-size: 1.1875rem;
   }
 
   .mentee-details,
