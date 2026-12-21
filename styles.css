@@ -423,22 +423,64 @@ a:hover {
   font-variant-numeric: tabular-nums;
 }
 
-.degree .degree-info,
-.degree .degree-honors {
+.degree .degree-info {
   margin-top: 4px;
 }
 
-.degree .degree-honors {
+.degree-honors {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 4px 14px;
+  margin-top: 9px;
   font-size: 1.0625rem;
+  line-height: 1.45;
 }
 
-.degree-info > span,
+.degree-honors h4 {
+  margin: 0;
+  font-size: inherit;
+  color: var(--heading);
+}
+
+.degree-honors ul {
+  display: grid;
+  gap: 4px 20px;
+}
+
 .degree-honors li {
+  position: relative;
+  padding-left: 15px;
+  text-wrap: pretty;
+}
+
+.degree-honors li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.degree-honors a {
+  text-underline-offset: 3px;
+}
+
+.degree-honors li span {
+  white-space: nowrap;
+}
+
+.undergraduate-awards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.degree-info > span {
   display: inline-block;
 }
 
-.degree-info > span::before,
-.degree-honors li + li::before {
+.degree-info > span::before {
   content: "·";
   margin-inline: 0.2em 0.45em;
   color: var(--muted);
@@ -515,12 +557,8 @@ a:hover {
 }
 
 @container (max-width: 51rem) {
-  .degree-honors li {
-    display: block;
-  }
-
-  .degree-honors li + li::before {
-    content: none;
+  .degree-honors {
+    grid-template-columns: 1fr;
   }
 
   .paper-totals {
@@ -546,6 +584,10 @@ a:hover {
 }
 
 @container (max-width: 43rem) {
+  .undergraduate-awards {
+    grid-template-columns: 1fr;
+  }
+
   .recognition-columns {
     grid-template-columns: 1fr;
     gap: 22px;
