@@ -439,8 +439,8 @@ a:hover {
 
 .degree-honors {
   display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr);
-  gap: 4px 14px;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 12px;
   margin-top: 9px;
   font-size: 1.0625rem;
   line-height: 1.45;
@@ -482,7 +482,7 @@ a:hover {
 }
 
 .degree-honors .undergraduate-awards {
-  grid-template-columns: 1.04fr 1fr;
+  grid-template-columns: max-content minmax(0, 1fr);
   column-gap: 8px;
 }
 
@@ -575,11 +575,13 @@ a:hover {
   padding-block: 4px;
 }
 
-@container (max-width: 46rem) {
+@container (max-width: 48.5rem) {
   .degree-honors {
     grid-template-columns: 1fr;
   }
+}
 
+@container (max-width: 46rem) {
   .paper-totals {
     gap: 8px;
     flex-direction: column;
