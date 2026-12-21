@@ -8,6 +8,30 @@ const sections = sectionLinks
   .map((link) => document.querySelector(link.getAttribute("href")))
   .filter(Boolean);
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+const menuButton = document.querySelector(".menu-toggle");
+const topbar = document.querySelector(".topbar-inner");
+
+if (menuButton && topbar) {
+  topbar.classList.add("has-menu");
+  const menuIsOpen = () => menuButton.getAttribute("aria-expanded") === "true";
+  const closeMenu = () => menuButton.setAttribute("aria-expanded", "false");
+  menuButton.addEventListener("click", () => {
+    menuButton.setAttribute("aria-expanded", String(!menuIsOpen()));
+  });
+  document.addEventListener("click", (event) => {
+    if (menuIsOpen() && !menuButton.contains(event.target)) closeMenu();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuIsOpen()) {
+      closeMenu();
+      menuButton.focus();
+    }
+  });
+  topbar.addEventListener("focusout", (event) => {
+    if (!topbar.contains(event.relatedTarget)) closeMenu();
+  });
+  window.matchMedia("(max-width: 1040px)").addEventListener("change", closeMenu);
+}
 
 function setActiveNav(hash) {
   navLinks.forEach((link) => {

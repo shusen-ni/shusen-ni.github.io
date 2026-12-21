@@ -3,19 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#3f51b5" />
+    <meta name="theme-color" content="#164f99" />
     <title>Shusen Ni | Electrical Engineering</title>
     <meta
       name="description"
       content="Academic homepage of Shusen Ni, a Ph.D. candidate at Tsinghua University researching high-performance and fault-tolerant control of multiphase motor drives."
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=academic-overview" />
   </head>
   <body id="home">
     <header class="topbar">
       <div class="topbar-inner">
         <a class="site-name" href="#home">Shusen Ni</a>
-        <nav class="main-nav" aria-label="Primary navigation">
+        <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">Menu</button>
+        <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
           <a href="#home">Home</a>
           <a href="#publications">Publications</a>
           <a href="#news">News</a>
@@ -49,7 +50,7 @@
         <h1>Shusen Ni</h1>
         <p class="position">Ph.D. Candidate</p>
         <a class="institution" href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>
-        <p class="sidebar-note">High-performance control and fault-tolerant control of multiphase motor drives</p>
+        <p class="sidebar-note">High-performance and fault-tolerant control of multiphase motor drives for transportation electrification</p>
 
         <div class="profile-links" aria-label="Contact and document links">
           <a href="mailto:nss22@mails.tsinghua.edu.cn" aria-label="Email Shusen Ni at nss22@mails.tsinghua.edu.cn" title="nss22@mails.tsinghua.edu.cn">Email</a>
@@ -58,47 +59,87 @@
       </aside>
 
       <div class="content">
-        <section class="section biography" aria-labelledby="bio-title">
-          <p class="eyebrow">Electrical Engineering · Power Electronics · Motor Drives</p>
-          <h2 id="bio-title">Biography</h2>
-          <p>
-            I am a Ph.D. candidate in Electrical Engineering at
-            <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>, advised by
-            <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=qfaMS6EAAAAJ" target="_blank" rel="noopener">Prof. Zedong Zheng</a>. My research focuses on high-performance control and fault-tolerant
-            control of multiphase motor drives, with particular interests in fundamental–harmonic current
-            decoupling based on generalized symmetrical components and virtual phase shifting, medium-voltage
-            DC propulsion topologies and coordinated control, hybrid SiC/Si traction inverters, and intelligent
-            fault-tolerant control. My work integrates control theory, power-electronic topology design,
-            condition monitoring, and experimental validation to develop reliable high-power electric-drive systems.
-          </p>
-          <p>
-            I received my B.Eng. in Electrical Engineering and Automation from
-            <a href="https://www.en.sdu.edu.cn/">Shandong University</a> in
-            2022. I ranked <strong class="rank-emphasis">1st</strong> among 241 students for three consecutive
-            years and was recommended for direct Ph.D. admission to Tsinghua University.
-          </p>
+        <div class="academic-overview">
+          <section aria-labelledby="education-title">
+            <h2 id="education-title">Education</h2>
+            <div class="degree">
+              <div class="degree-heading">
+                <h3><span>Ph.D.</span> in Electrical Engineering</h3>
+                <p><time datetime="2022-09">Sep. 2022</time> – <time datetime="2027-06">Jun. 2027</time> (expected)</p>
+              </div>
+              <p class="degree-info">
+                <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>, China
+                <span>Advised by <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=qfaMS6EAAAAJ" target="_blank" rel="noopener">Prof. Zedong Zheng</a></span>
+                <span>GPA 3.9/4.0</span>
+              </p>
+              <ul class="degree-honors">
+                <li>National Scholarship for Doctoral Students&nbsp;<strong>(Top 2%)</strong></li>
+              </ul>
+            </div>
+            <div class="degree">
+              <div class="degree-heading">
+                <h3><span>B.Eng.</span> in Electrical Engineering and Automation</h3>
+                <p><time datetime="2018-09">Sep. 2018</time> – <time datetime="2022-06">Jun. 2022</time></p>
+              </div>
+              <p class="degree-info">
+                <a href="https://www.en.sdu.edu.cn/">Shandong University</a>, China
+                <span>Rank <strong>1/241</strong></span>
+                <span>GPA 94.2/100</span>
+              </p>
+              <ul class="degree-honors">
+                <li>President’s Scholarship <strong>(Top 0.1%)</strong></li>
+                <li>National Scholarship <strong>(Top 2%)</strong> × 3</li>
+                <li>Honorary Bachelor’s Degree <strong>(Top 2%)</strong></li>
+              </ul>
+            </div>
+          </section>
 
-          <div class="bio-columns" aria-label="Research and education overview">
-            <div>
-              <h3>Research Interests</h3>
-              <ul>
-                <li>High-performance control of multiphase motor drives</li>
-                <li>Fundamental–harmonic current decoupling using generalized symmetrical components</li>
-                <li>Medium-voltage DC propulsion topologies and coordinated control</li>
-                <li>Hybrid SiC/Si traction inverters</li>
-                <li>Intelligent fault-tolerant control and online condition monitoring</li>
-              </ul>
+          <section aria-labelledby="dissertation-title">
+            <h2 id="dissertation-title">Ph.D. Dissertation</h2>
+            <p class="dissertation">High-Performance Control of Multiphase Permanent-Magnet Synchronous Motors</p>
+          </section>
+
+          <section aria-labelledby="recognition-title">
+            <h2 id="recognition-title">Research &amp; Recognition</h2>
+            <div class="recognition-columns">
+              <div>
+                <h3>First-author publications</h3>
+                <ul class="paper-totals">
+                  <li><a href="#journal-papers"><strong>4</strong> Journal papers</a> <span>3 IEEE TPEL · 1 IEEE TIE</span></li>
+                  <li><a href="#conference-papers"><strong>7</strong> Conference papers</a></li>
+                </ul>
+              </div>
+              <div>
+                <h3>Selected honors</h3>
+                <ul class="honor-links">
+                  <li><a href="#icems-2023"><span>ICEMS 2023</span>Best Paper Award</a></li>
+                  <li><a href="#icems-2024"><span>ICEMS 2024</span>Student Paper Award</a></li>
+                  <li><a href="#iet-2026"><span>IET Hong Kong 2026</span>Best Innovation Award</a></li>
+                </ul>
+              </div>
             </div>
-            <div>
-              <h3>Education</h3>
-              <ul>
-                <li>Ph.D., Electrical Engineering, <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>, Sep. 2022–Jun. 2027</li>
-                <li>B.Eng., Electrical Engineering and Automation, <a href="https://www.en.sdu.edu.cn/">Shandong University</a>, Sep. 2018–Jun. 2022</li>
-                <li>GPA: 3.9/4.0 (Ph.D.); 94.2/100 (B.Eng.)</li>
-              </ul>
-            </div>
-          </div>
-        </section>
+          </section>
+
+          <details class="profile-details">
+            <summary id="bio-title">Biography &amp; research interests</summary>
+            <p>
+              I ranked first among 241 students for three consecutive years at Shandong University and was
+              recommended for direct admission to the Ph.D. program at Tsinghua University.
+            </p>
+            <p>
+              I design and test high-power electric drives for transportation. My work combines control
+              theory, power converter design, condition monitoring, and experimental validation.
+            </p>
+            <h3>Research interests</h3>
+            <ul>
+              <li>High-performance control of multiphase motor drives</li>
+              <li>Fundamental–harmonic current decoupling using generalized symmetrical components and virtual phase shifting</li>
+              <li>Medium-voltage DC propulsion topologies and coordinated control</li>
+              <li>Hybrid SiC/Si traction inverters</li>
+              <li>Intelligent fault-tolerant control and online condition monitoring</li>
+            </ul>
+          </details>
+        </div>
 
         <section class="section" id="publications" aria-labelledby="publications-title">
           <h2 id="publications-title">Publications</h2>
@@ -107,7 +148,7 @@
             condition monitoring, and medium-voltage electric-drive systems.
           </p>
 
-          <h3 class="pub-group-heading">Journal Papers</h3>
+          <h3 class="pub-group-heading" id="journal-papers">Journal Papers</h3>
 
           <article class="publication">
             <figure class="pub-thumb" aria-hidden="true">
@@ -170,7 +211,7 @@
             </div>
           </article>
 
-          <h3 class="pub-group-heading">Conference Papers</h3>
+          <h3 class="pub-group-heading" id="conference-papers">Conference Papers</h3>
           <div class="entry-list conference-list">
             <article>
               <div class="meta-line"><span>IEEE 3rd International Power Electronics and Application Symposium (PEAS)</span><time>2025</time></div>
@@ -404,6 +445,11 @@
               <p class="award-meta"><span class="award-distinction">1 of 8 CPSS nominees nationwide</span><time datetime="2025-12">Dec. 2025</time></p>
             </article>
             <article class="award-highlighted award-featured">
+              <h3>National Scholarship for Doctoral Students</h3>
+              <p class="award-issuer">Chinese Ministry of Education</p>
+              <p class="award-meta"><span class="award-distinction">Top 2%</span><time datetime="2026">2026</time></p>
+            </article>
+            <article class="award-highlighted award-featured" id="iet-2026">
               <h3>Best Innovation Award</h3>
               <p class="award-issuer">IET Hong Kong · 2026 Young Professionals Exhibition and Competition</p>
               <p class="award-meta"><time datetime="2026-07">Jul. 2026</time></p>
@@ -418,12 +464,12 @@
               <p class="award-issuer">IEEE 3rd International Power Electronics and Application Symposium (PEAS)</p>
               <p class="award-meta"><time datetime="2025-11">Nov. 2025</time></p>
             </article>
-            <article class="award-highlighted">
+            <article class="award-highlighted" id="icems-2024">
               <h3>Student Paper Award</h3>
               <p class="award-issuer">27th International Conference on Electrical Machines and Systems (ICEMS)</p>
               <p class="award-meta"><time datetime="2024-11">Nov. 2024</time></p>
             </article>
-            <article class="award-highlighted">
+            <article class="award-highlighted" id="icems-2023">
               <h3>Best Paper Award</h3>
               <p class="award-issuer">26th International Conference on Electrical Machines and Systems (ICEMS)</p>
               <p class="award-meta"><time datetime="2023-11">Nov. 2023</time></p>
@@ -480,9 +526,9 @@
     </main>
 
     <footer class="footer">
-      <p>© 2026 Shusen Ni · Last updated August 2026</p>
+      <p>© 2026 Shusen Ni · Last updated December 2026</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=academic-overview"></script>
   </body>
 </html>

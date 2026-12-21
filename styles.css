@@ -10,8 +10,11 @@
   --accent-soft: #eef1ff;
   --accent-wash: #f8f9ff;
   --achievement: #b45309;
-  --topbar: #3f51b5;
-  --topbar-strong: #3344a1;
+  --topbar: #185ca7;
+  --topbar-strong: #124990;
+  --summary-bar: #14569f;
+  --summary-link: #105aa6;
+  --summary-mark: #b14117;
   --nav-text: #ffffff;
   --nav-muted: rgba(255, 255, 255, 0.88);
   --nav-active: #ffd166;
@@ -36,6 +39,9 @@
   --achievement: #fbbf24;
   --topbar: #26327d;
   --topbar-strong: #1b255f;
+  --summary-bar: #234f89;
+  --summary-link: #96c8ff;
+  --summary-mark: #ffbc80;
   --nav-text: #ffffff;
   --nav-muted: rgba(255, 255, 255, 0.86);
   --nav-active: #ffeb3b;
@@ -123,6 +129,10 @@ a:hover {
   margin-left: 4px;
 }
 
+.menu-toggle {
+  display: none;
+}
+
 .main-nav a {
   color: var(--nav-muted);
   font-size: 15px;
@@ -185,7 +195,7 @@ a:hover {
   grid-template-columns: 250px minmax(0, 1fr);
   gap: 58px;
   width: min(1160px, calc(100% - 40px));
-  margin: 54px auto 42px;
+  margin: 38px auto 42px;
   align-items: start;
 }
 
@@ -232,8 +242,9 @@ a:hover {
   margin: 14px auto 0;
   max-width: 230px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.5;
+  text-wrap: balance;
 }
 
 .profile-links {
@@ -266,8 +277,14 @@ a:hover {
   min-width: 0;
 }
 
+.section,
+.pub-group-heading,
+.award-list article,
+.profile-details summary {
+  scroll-margin-top: 90px;
+}
+
 .section {
-  scroll-margin-top: 78px;
   margin-bottom: 52px;
 }
 
@@ -311,47 +328,260 @@ a:hover {
   font-size: 18.5px;
 }
 
-.eyebrow {
-  margin: 0 0 10px;
-  color: var(--accent-strong);
+.academic-overview {
+  margin-bottom: 36px;
   font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  line-height: 1.4;
-  text-transform: uppercase;
+  font-size: 1.0625rem;
+  line-height: 1.48;
+  container-type: inline-size;
 }
 
-.bio-columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 38px;
-  margin-top: 26px;
-}
-
-.bio-columns ul,
-.news-list {
+.academic-overview :is(h2, h3, p, ul) {
   margin: 0;
-  padding-left: 22px;
 }
 
-.bio-columns li,
-.news-list li {
-  margin-bottom: 10px;
+.academic-overview section + section {
+  margin-top: 20px;
 }
 
-.bio-columns li {
+.academic-overview h2 {
+  padding: 6px 12px;
+  background: var(--summary-bar);
+  color: white;
+  font-size: 1.3125rem;
+  font-weight: 650;
+  line-height: 1.28;
+  text-align: center;
+  clip-path: polygon(7px 0, 100% 0, 100% 100%, 0 100%, 0 7px);
+}
+
+.academic-overview :is(a, h3 span, summary),
+.recognition-columns h3 {
+  color: var(--summary-link);
+}
+
+.academic-overview ul {
+  padding: 0;
+  list-style: none;
+}
+
+.degree {
+  margin: 14px 8px 0;
+}
+
+.degree + .degree {
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.degree-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3px 14px;
+}
+
+.academic-overview h3 {
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+
+.degree-heading p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.degree .degree-info {
+  margin: 4px 0;
+}
+
+.degree-info span {
+  display: inline-block;
+}
+
+.degree-info span::before,
+.degree-honors li + li::before {
+  content: "·";
+  margin: 0 0.45em;
+  color: var(--faint);
+}
+
+.degree strong {
+  color: var(--summary-mark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.degree-honors {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+
+.academic-overview .dissertation {
+  margin: 12px 8px 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.recognition-columns {
+  display: grid;
+  grid-template-columns: 43% minmax(0, 1fr);
+  margin: 14px 8px 0;
+}
+
+.recognition-columns > div + div {
+  padding-left: clamp(18px, 3.5cqi, 32px);
+  border-left: 1px solid var(--line);
+}
+
+.recognition-columns h3 {
+  margin-bottom: 8px;
+  font-size: 1.125rem;
+}
+
+.recognition-columns a {
   color: var(--text);
-  font-size: 17.5px;
-  line-height: 1.55;
+  font-weight: 600;
 }
 
-.rank-emphasis {
-  color: var(--achievement);
-  font-family: inherit;
-  font-size: inherit;
-  font-weight: 700;
-  line-height: inherit;
+.recognition-columns a:hover {
+  color: var(--summary-link);
+}
+
+.paper-totals li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 12px;
+  padding-right: 8px;
+}
+
+.paper-totals li + li {
+  margin-top: 8px;
+}
+
+.paper-totals strong {
+  display: inline-block;
+  min-width: 1.4rem;
+  font-size: 1.625rem;
+  line-height: 1.15;
+  color: var(--summary-link);
+}
+
+.paper-totals span,
+.honor-links span {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.honor-links a {
+  display: grid;
+  grid-template-columns: 9.75rem 1fr;
+  align-items: baseline;
+  gap: 0 10px;
+  font-size: 1rem;
+  padding-block: 2px;
+}
+
+.profile-details {
+  margin-top: 18px;
+  padding: 10px 8px;
+  border-block: 1px solid var(--line);
+  font-size: 1rem;
+}
+
+.profile-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.profile-details summary:hover {
+  text-decoration: underline;
+}
+
+.profile-details p,
+.profile-details h3 {
+  margin-top: 12px;
+}
+
+.profile-details ul {
+  margin-top: 6px;
+  list-style: disc;
+  padding-left: 1.25em;
+}
+
+.profile-details li + li {
+  margin-top: 4px;
+}
+
+@container (max-width: 51rem) {
+  .degree-honors {
+    display: block;
+  }
+
+  .degree-honors li + li::before {
+    content: none;
+  }
+
+  .paper-totals span {
+    width: 100%;
+    margin-left: 1.75rem;
+  }
+}
+
+@container (max-width: 43rem) {
+  .degree-heading {
+    display: block;
+  }
+
+  .degree-heading p {
+    margin-top: 3px;
+  }
+
+  .recognition-columns {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .recognition-columns > div + div {
+    padding: 12px 0 0;
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .paper-totals span {
+    width: auto;
+    margin: 0;
+  }
+}
+
+@container (max-width: 38rem) {
+  .degree-info span {
+    display: block;
+  }
+
+  .degree-info span::before {
+    content: none;
+  }
+}
+
+@container (max-width: 25rem) {
+  .honor-links a {
+    grid-template-columns: 1fr;
+    padding-block: 5px;
+  }
+
+  .degree,
+  .recognition-columns,
+  .academic-overview .dissertation {
+    margin-inline: 2px;
+  }
 }
 
 .achievement-emphasis {
@@ -885,6 +1115,7 @@ a:hover {
   font-family: var(--font-ui);
   font-size: 17px;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .contact-links .cv-placeholder {
@@ -962,8 +1193,9 @@ a:hover {
 @media (max-width: 1040px) {
   .topbar-inner {
     flex-wrap: wrap;
-    gap: 10px 18px;
-    padding: 10px 0;
+    gap: 8px 14px;
+    min-height: 60px;
+    padding: 8px 0;
   }
 
   .main-nav {
@@ -980,22 +1212,110 @@ a:hover {
 
   .top-actions {
     margin-left: auto;
+    gap: 6px;
+  }
+
+  .icon-button {
+    width: 36px;
+    height: 40px;
+  }
+
+  .topbar-inner.has-menu .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    order: 2;
+    min-height: 40px;
+    padding: 0 4px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 1rem;
+    background: transparent;
+    border: 0;
+    color: var(--nav-text);
+    cursor: pointer;
+  }
+
+  .menu-toggle::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"]::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+
+  .has-menu .main-nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    gap: 0 8px;
+    padding: 8px;
+    max-height: calc(100dvh - 72px);
+    background: var(--topbar-strong);
+    border-radius: 0 0 8px 8px;
+    box-shadow: var(--shadow);
+    overflow: auto;
+  }
+
+  .menu-toggle[aria-expanded="true"] + .main-nav {
+    display: grid;
+  }
+
+  .has-menu .main-nav a {
+    padding: 10px 8px;
   }
 }
 
 @media (max-width: 900px) {
 
   .layout {
-    grid-template-columns: 1fr;
-    gap: 36px;
-    margin-top: 34px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 24px;
   }
 
   .sidebar {
     position: static;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 24px;
+    align-items: center;
+    justify-self: center;
+    text-align: left;
   }
 
-  .bio-columns,
+  .avatar {
+    grid-row: 1 / 5;
+    width: 136px;
+    height: 136px;
+    margin: 0;
+  }
+
+  .sidebar h1,
+  .institution {
+    margin: 0;
+  }
+
+  .profile-links {
+    justify-content: flex-start;
+    margin-top: 6px;
+  }
+
+  .sidebar-note {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    max-width: 34rem;
+    text-align: center;
+  }
+
   .contact-section,
   .skill-grid,
   .service-grid {
@@ -1018,13 +1338,32 @@ a:hover {
     width: min(100% - 28px, 1248px);
   }
 
+  .sidebar {
+    column-gap: 16px;
+  }
+
   .avatar {
-    width: 168px;
-    height: 168px;
+    width: clamp(80px, 26vw, 112px);
+    height: auto;
+  }
+
+  .position,
+  .institution,
+  .academic-overview {
+    font-size: 1rem;
   }
 
   .sidebar h1 {
-    font-size: 32px;
+    font-size: 1.625rem;
+  }
+
+  .academic-overview h2 {
+    font-size: 1.1875rem;
+  }
+
+  .academic-overview h3,
+  .academic-overview .dissertation {
+    font-size: 1.0625rem;
   }
 
   .section h2 {
@@ -1053,5 +1392,15 @@ a:hover {
   .mentee-details > div {
     grid-template-columns: 1fr;
     gap: 2px;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-name {
+    font-size: 1.25rem;
+  }
+
+  .topbar-inner {
+    column-gap: 8px;
   }
 }
