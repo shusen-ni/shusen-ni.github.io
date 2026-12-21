@@ -427,9 +427,7 @@ a:hover {
   color: var(--text);
 }
 
-.degree-heading p,
-.honor-links span,
-.paper-totals span {
+.degree-heading p {
   color: var(--muted);
   font: 1rem/1.5 var(--font-ui);
   font-variant-numeric: tabular-nums;
@@ -535,6 +533,13 @@ a:hover {
   color: var(--accent);
 }
 
+.honor-links span,
+.paper-totals span {
+  color: inherit;
+  font: 600 1.03125rem/1.45 "Segoe UI Semibold", var(--font-ui);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
 .paper-totals {
   display: flex;
   flex-wrap: wrap;
@@ -563,7 +568,7 @@ a:hover {
 
 .honor-links a {
   display: grid;
-  grid-template-columns: 9.75rem 1fr;
+  grid-template-columns: 10.25rem minmax(0, 1fr);
   gap: 0 12px;
   align-items: baseline;
   line-height: 1.45;
