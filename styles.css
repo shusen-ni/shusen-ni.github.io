@@ -1,27 +1,22 @@
 :root {
   --bg: #ffffff;
   --bg-soft: #f4f8fd;
-  --text: #222222;
-  --muted: #526174;
+  --text: #233144;
+  --muted: #52647a;
+  --heading: #132c4b;
   --faint: #7b8ba1;
   --line: #dce1f3;
-  --accent: #3f51b5;
-  --accent-strong: #26368f;
+  --accent: #155b9e;
+  --accent-strong: #123f75;
   --accent-soft: #eef1ff;
   --accent-wash: #f8f9ff;
   --achievement: #b45309;
-  --topbar: #185ca7;
-  --topbar-strong: #124990;
   --summary-bar: #14569f;
-  --summary-link: #105aa6;
-  --summary-mark: #b14117;
-  --nav-text: #ffffff;
-  --nav-muted: rgba(255, 255, 255, 0.88);
-  --nav-active: #ffd166;
   --input-bg: #ffffff;
   --shadow: 0 10px 28px rgba(63, 81, 181, 0.14);
   --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-reading: Georgia, "Times New Roman", Times, serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   color-scheme: light;
 }
 
@@ -29,22 +24,16 @@
   --bg: #0f1726;
   --bg-soft: #151f33;
   --text: #f3f4f6;
+  --heading: #f2f6fd;
   --muted: #c8d3e2;
   --faint: #99a8bd;
   --line: #303963;
-  --accent: #a8b4ff;
+  --accent: #8fc4fa;
   --accent-strong: #eef1ff;
   --accent-soft: #232d63;
   --accent-wash: #11162b;
-  --achievement: #fbbf24;
-  --topbar: #26327d;
-  --topbar-strong: #1b255f;
+  --achievement: #ffb47a;
   --summary-bar: #234f89;
-  --summary-link: #96c8ff;
-  --summary-mark: #ffbc80;
-  --nav-text: #ffffff;
-  --nav-muted: rgba(255, 255, 255, 0.86);
-  --nav-active: #ffeb3b;
   --input-bg: #0d1421;
   --shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
   color-scheme: dark;
@@ -60,9 +49,7 @@ html {
 
 body {
   margin: 0;
-  background:
-    linear-gradient(180deg, var(--accent-wash) 0, var(--bg) 220px),
-    var(--bg);
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
   font-size: 17px;
@@ -83,50 +70,42 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid color-mix(in srgb, var(--topbar-strong) 80%, #ffffff);
-  background: var(--topbar);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
-}
-
-.topbar::before {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background: linear-gradient(90deg, var(--topbar-strong), var(--topbar));
-  content: "";
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
 
 .topbar-inner {
   position: relative;
-  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 24px;
-  width: min(1320px, calc(100% - 40px));
-  min-height: 70px;
+  gap: clamp(18px, 3vw, 44px);
+  width: min(1160px, calc(100% - 40px));
+  min-height: 68px;
   margin: 0 auto;
 }
 
-.site-name {
-  flex: 0 0 auto;
-  color: var(--nav-text);
-  font-size: 24px;
+.site-name,
+.sidebar h1 {
+  color: var(--heading);
+  font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.site-name {
+  flex: none;
+  font-size: 1.5rem;
+  line-height: 1.2;
 }
 
 .site-name:hover {
-  color: var(--nav-text);
   text-decoration: none;
 }
 
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 15px;
-  margin-left: 4px;
+  gap: clamp(12px, 1.35vw, 20px);
 }
 
 .menu-toggle {
@@ -134,19 +113,22 @@ a:hover {
 }
 
 .main-nav a {
-  color: var(--nav-muted);
-  font-size: 15px;
-  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-underline-offset: 7px;
 }
 
 .main-nav a:hover,
 .main-nav a.active {
-  color: var(--nav-active);
-  text-decoration: none;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
-.main-nav a.active {
-  box-shadow: none;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .top-actions {
@@ -164,25 +146,25 @@ a:hover {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--nav-muted);
+  color: var(--muted);
   cursor: pointer;
   padding: 0;
 }
 
 .icon-button:hover,
 .icon-button.active {
-  background: rgba(255, 255, 255, 0.14);
-  color: var(--nav-text);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .icon-button svg {
   width: 21px;
   height: 21px;
-  fill: currentColor;
+  fill: none;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 3;
+  stroke-width: 2;
 }
 
 .theme-toggle svg {
@@ -193,9 +175,9 @@ a:hover {
 .layout {
   display: grid;
   grid-template-columns: 250px minmax(0, 1fr);
-  gap: 58px;
+  gap: clamp(32px, 5vw, 68px);
   width: min(1160px, calc(100% - 40px));
-  margin: 38px auto 42px;
+  margin: 46px auto 42px;
   align-items: start;
 }
 
@@ -207,67 +189,64 @@ a:hover {
 
 .avatar {
   display: block;
-  width: 198px;
-  height: 198px;
-  margin: 0 auto 22px;
-  border: 4px solid #ffffff;
+  width: 192px;
+  height: 192px;
+  margin: 4px auto 20px;
   border-radius: 50%;
   object-fit: cover;
-  outline: 3px solid color-mix(in srgb, var(--accent) 60%, var(--line));
-  box-shadow: var(--shadow);
+  outline: 1px solid var(--line);
+  outline-offset: 5px;
 }
 
 .sidebar h1 {
-  margin: 0 0 8px;
-  color: var(--text);
-  font-size: 34px;
-  font-weight: 500;
-  line-height: 1.2;
+  margin: 0 0 4px;
+  font-size: 2.25rem;
+  line-height: 1.22;
 }
 
-.position {
+.position,
+.institution {
   margin: 0;
-  color: var(--text);
-  font-size: 19px;
-  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.55;
 }
 
 .institution {
   display: inline-block;
-  margin-top: 8px;
-  font-size: 19px;
 }
 
 .sidebar-note {
-  margin: 14px auto 0;
-  max-width: 230px;
+  margin: 16px auto 0;
+  max-width: 238px;
   color: var(--muted);
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.55;
   text-wrap: balance;
 }
 
 .profile-links {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 12px 14px;
-  margin-top: 18px;
+  gap: 24px;
+  margin-top: 14px;
 }
 
-.profile-links a,
-.profile-links .cv-placeholder {
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
-  color: var(--accent);
-  font-size: 16px;
+.profile-links a {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 38px;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
-.profile-links a:hover {
-  color: var(--accent);
-}
-
-.cv-placeholder {
-  cursor: default;
+.profile-links svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
 }
 
 .content {
@@ -280,7 +259,7 @@ a:hover {
 .section,
 .pub-group-heading,
 .award-list article,
-.profile-details summary {
+.academic-overview h2 {
   scroll-margin-top: 90px;
 }
 
@@ -288,26 +267,24 @@ a:hover {
   margin-bottom: 52px;
 }
 
-.section h2 {
-  position: relative;
-  margin: 0 0 20px;
-  padding-left: 16px;
-  color: var(--text);
-  font-family: var(--font-ui);
-  font-size: 40px;
-  font-weight: 400;
-  line-height: 1.15;
+.section h2,
+.academic-overview h2 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--heading);
+  font: 600 clamp(1.65rem, 2.4vw, 2rem)/1.22 var(--font-display);
+  letter-spacing: -0.025em;
+  margin: 0 0 16px;
+  text-wrap: balance;
 }
 
-.section h2::before {
-  position: absolute;
-  top: 0.2em;
-  bottom: 0.16em;
-  left: 0;
-  width: 5px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+.section h2::after,
+.academic-overview h2::after {
   content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
 }
 
 .section h3 {
@@ -329,35 +306,17 @@ a:hover {
 }
 
 .academic-overview {
-  margin-bottom: 36px;
-  font-family: var(--font-ui);
-  font-size: 1.0625rem;
-  line-height: 1.48;
   container-type: inline-size;
+  margin-bottom: 42px;
+  font: 1.0625rem/1.55 var(--font-ui);
 }
 
-.academic-overview :is(h2, h3, p, ul) {
+.academic-overview :is(h3, p, ul) {
   margin: 0;
 }
 
 .academic-overview section + section {
-  margin-top: 20px;
-}
-
-.academic-overview h2 {
-  padding: 6px 12px;
-  background: var(--summary-bar);
-  color: white;
-  font-size: 1.3125rem;
-  font-weight: 650;
-  line-height: 1.28;
-  text-align: center;
-  clip-path: polygon(7px 0, 100% 0, 100% 100%, 0 100%, 0 7px);
-}
-
-.academic-overview :is(a, h3 span, summary),
-.recognition-columns h3 {
-  color: var(--summary-link);
+  margin-top: 36px;
 }
 
 .academic-overview ul {
@@ -365,163 +324,192 @@ a:hover {
   list-style: none;
 }
 
+.profile-details p {
+  font: 1.1875rem/1.6 var(--font-reading);
+  text-wrap: pretty;
+}
+
+.profile-details p + p {
+  margin-top: 10px;
+}
+
+.profile-details .research-interests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
+  gap: 8px 32px;
+  margin-top: 18px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.research-interests li {
+  position: relative;
+  padding-left: 20px;
+  text-wrap: pretty;
+}
+
+.research-interests li::before {
+  position: absolute;
+  left: 0;
+  top: 0.73em;
+  content: "";
+  width: 10px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.research-interests li:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
 .degree {
-  margin: 14px 8px 0;
+  position: relative;
+  margin-left: 5px;
+  padding-left: 22px;
 }
 
 .degree + .degree {
-  padding-top: 13px;
-  border-top: 1px solid var(--line);
+  margin-top: 22px;
+}
+
+.degree:has(+ .degree)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  height: calc(100% + 22px);
+  width: 1px;
+  background: var(--line);
+}
+
+.degree::after {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: -4.5px;
+  width: 6px;
+  height: 6px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
 }
 
 .degree-heading {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
   align-items: baseline;
-  gap: 3px 14px;
+  justify-content: space-between;
+  gap: 3px 18px;
+  flex-wrap: wrap;
 }
 
 .academic-overview h3 {
   font-size: 1.1875rem;
-  line-height: 1.35;
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -0.012em;
+  color: var(--heading);
 }
 
-.degree-heading p {
+.degree-heading p,
+.honor-links span,
+.paper-totals span {
   color: var(--muted);
   font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
 }
 
-.degree .degree-info {
-  margin: 4px 0;
+.degree .degree-info,
+.degree .degree-honors {
+  margin-top: 4px;
+  font-size: 1rem;
 }
 
-.degree-info span {
+.degree-info > span,
+.degree-honors li {
   display: inline-block;
 }
 
-.degree-info span::before,
+.degree-info > span::before,
 .degree-honors li + li::before {
   content: "·";
-  margin: 0 0.45em;
-  color: var(--faint);
+  margin-inline: 0.35em 0.55em;
+  color: var(--muted);
 }
 
 .degree strong {
-  color: var(--summary-mark);
+  color: var(--achievement);
   font-weight: 600;
   white-space: nowrap;
 }
 
-.degree-honors {
-  display: flex;
-  flex-wrap: wrap;
-  font-size: 1rem;
-  text-wrap: pretty;
-}
-
-.academic-overview .dissertation {
-  margin: 12px 8px 0;
-  font-size: 1.125rem;
-  font-weight: 500;
-  text-wrap: balance;
+.fellow {
+  white-space: nowrap;
 }
 
 .recognition-columns {
   display: grid;
-  grid-template-columns: 43% minmax(0, 1fr);
-  margin: 14px 8px 0;
+  grid-template-columns: 42% minmax(0, 1fr);
 }
 
 .recognition-columns > div + div {
-  padding-left: clamp(18px, 3.5cqi, 32px);
+  padding-left: 8%;
   border-left: 1px solid var(--line);
 }
 
 .recognition-columns h3 {
-  margin-bottom: 8px;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
+  margin-bottom: 12px;
 }
 
 .recognition-columns a {
   color: var(--text);
-  font-weight: 600;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
 }
 
 .recognition-columns a:hover {
-  color: var(--summary-link);
+  color: var(--accent);
 }
 
-.paper-totals li {
+.paper-totals {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 1px 12px;
-  padding-right: 8px;
+  gap: 12px 28px;
 }
 
-.paper-totals li + li {
-  margin-top: 8px;
+.paper-totals a {
+  display: flex;
+  flex-direction: column;
+  font-size: 1rem;
 }
 
 .paper-totals strong {
-  display: inline-block;
-  min-width: 1.4rem;
-  font-size: 1.625rem;
-  line-height: 1.15;
-  color: var(--summary-link);
+  font: 400 2.35rem/1.1 var(--font-reading);
+  color: var(--accent);
+  font-variant-numeric: lining-nums;
+  margin-bottom: 3px;
 }
 
-.paper-totals span,
-.honor-links span {
-  color: var(--muted);
-  font-size: 0.9375rem;
-  font-weight: 400;
+.paper-totals span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.875rem;
 }
 
 .honor-links a {
   display: grid;
-  grid-template-columns: 9.75rem 1fr;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0 12px;
   align-items: baseline;
-  gap: 0 10px;
   font-size: 1rem;
-  padding-block: 2px;
-}
-
-.profile-details {
-  margin-top: 18px;
-  padding: 10px 8px;
-  border-block: 1px solid var(--line);
-  font-size: 1rem;
-}
-
-.profile-details summary {
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.profile-details summary:hover {
-  text-decoration: underline;
-}
-
-.profile-details p,
-.profile-details h3 {
-  margin-top: 12px;
-}
-
-.profile-details ul {
-  margin-top: 6px;
-  list-style: disc;
-  padding-left: 1.25em;
-}
-
-.profile-details li + li {
-  margin-top: 4px;
+  line-height: 1.45;
+  padding-block: 4px;
 }
 
 @container (max-width: 51rem) {
-  .degree-honors {
+  .degree-honors li {
     display: block;
   }
 
@@ -529,45 +517,80 @@ a:hover {
     content: none;
   }
 
+  .paper-totals {
+    gap: 8px;
+    flex-direction: column;
+  }
+
+  .paper-totals a {
+    align-items: center;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .paper-totals strong {
+    font-size: 1.75rem;
+    min-width: 1.25rem;
+    margin: 0;
+  }
+
   .paper-totals span {
-    width: 100%;
-    margin-left: 1.75rem;
+    margin-left: 1.875rem;
   }
 }
 
 @container (max-width: 43rem) {
-  .degree-heading {
-    display: block;
-  }
-
-  .degree-heading p {
-    margin-top: 3px;
-  }
-
   .recognition-columns {
     grid-template-columns: 1fr;
-    gap: 15px;
+    gap: 22px;
   }
 
   .recognition-columns > div + div {
-    padding: 12px 0 0;
-    border-left: none;
-    border-top: 1px solid var(--line);
+    padding-left: 0;
+    border: 0;
   }
 
-  .paper-totals span {
-    width: auto;
-    margin: 0;
-  }
-}
-
-@container (max-width: 38rem) {
-  .degree-info span {
+  .degree-heading, .degree-info > span {
     display: block;
   }
 
-  .degree-info span::before {
+  .degree-info > span::before {
     content: none;
+  }
+
+  .degree-heading p {
+    margin-top: 4px;
+  }
+
+  .paper-totals {
+    flex-direction: row;
+    gap: 12px 32px;
+  }
+}
+
+@container (max-width: 37rem) {
+  .profile-details .research-interests {
+    display: block;
+  }
+
+  .research-interests li + li {
+    margin-top: 7px;
+  }
+
+  .profile-details p {
+    font-size: 1.125rem;
+  }
+
+  .degree {
+    padding-left: 17px;
+  }
+
+  .degree-heading h3 {
+    font-size: 1.125rem;
+  }
+
+  .academic-overview section + section {
+    margin-top: 28px;
   }
 }
 
@@ -577,10 +600,18 @@ a:hover {
     padding-block: 5px;
   }
 
-  .degree,
-  .recognition-columns,
-  .academic-overview .dissertation {
-    margin-inline: 2px;
+  .paper-totals {
+    gap: 12px 22px;
+  }
+
+  .paper-totals a {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .paper-totals span {
+    margin-left: 0;
   }
 }
 
@@ -1265,7 +1296,7 @@ a:hover {
     font-size: 1rem;
     background: transparent;
     border: 0;
-    color: var(--nav-text);
+    color: var(--heading);
     cursor: pointer;
   }
 
@@ -1291,7 +1322,8 @@ a:hover {
     gap: 0 8px;
     padding: 8px;
     max-height: calc(100dvh - 72px);
-    background: var(--topbar-strong);
+    border: 1px solid var(--line);
+    background: var(--bg);
     border-radius: 0 0 8px 8px;
     box-shadow: var(--shadow);
     overflow: auto;
@@ -1380,8 +1412,7 @@ a:hover {
   }
 
   .position,
-  .institution,
-  .academic-overview {
+  .institution {
     font-size: 1rem;
   }
 
@@ -1389,17 +1420,10 @@ a:hover {
     font-size: 1.625rem;
   }
 
-  .academic-overview h2 {
-    font-size: 1.1875rem;
-  }
-
-  .academic-overview h3,
-  .academic-overview .dissertation {
-    font-size: 1.0625rem;
-  }
-
+  .academic-overview h2,
   .section h2 {
-    font-size: 36px;
+    font-size: 1.5625rem;
+    gap: 12px;
   }
 
   .publication {

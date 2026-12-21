@@ -3,13 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#164f99" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1726" media="(prefers-color-scheme: dark)" />
     <title>Shusen Ni | Electrical Engineering</title>
     <meta
       name="description"
       content="Academic homepage of Shusen Ni, a Ph.D. candidate at Tsinghua University researching high-performance and fault-tolerant control of multiphase motor drives."
     />
-    <link rel="stylesheet" href="styles.css?v=journal-6" />
+    <link rel="stylesheet" href="styles.css?v=profile-2" />
   </head>
   <body id="home">
     <header class="topbar">
@@ -53,23 +54,48 @@
         <p class="sidebar-note">High-performance and fault-tolerant control of multiphase motor drives for transportation electrification</p>
 
         <div class="profile-links" aria-label="Contact and document links">
-          <a href="mailto:nss22@mails.tsinghua.edu.cn" aria-label="Email Shusen Ni at nss22@mails.tsinghua.edu.cn" title="nss22@mails.tsinghua.edu.cn">Email</a>
-          <a href="files/Ni_Shushen_Academic_CV_FuleStyle.pdf" target="_blank" rel="noopener">CV</a>
+          <a href="mailto:nss22@mails.tsinghua.edu.cn" aria-label="Email Shusen Ni at nss22@mails.tsinghua.edu.cn" title="nss22@mails.tsinghua.edu.cn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email
+          </a>
+          <a href="files/Ni_Shushen_Academic_CV_FuleStyle.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg>
+            CV
+          </a>
         </div>
       </aside>
 
       <div class="content">
         <div class="academic-overview">
-          <section aria-labelledby="education-title">
+          <section class="profile-details" aria-labelledby="bio-title">
+            <h2 id="bio-title">Biography &amp; research interests</h2>
+            <p>
+              I design and test high-power electric drives for transportation. My work combines control
+              theory, power converter design, condition monitoring, and experimental validation.
+            </p>
+            <p>
+              I ranked first among 241 students for three consecutive years at Shandong University and was
+              recommended for direct admission to the Ph.D. program at Tsinghua University.
+            </p>
+            <ul class="research-interests" aria-label="Research interests">
+              <li>High-performance control of multiphase motor drives</li>
+              <li>Fundamental–harmonic current decoupling using generalized symmetrical components and virtual phase shifting</li>
+              <li>Medium-voltage DC propulsion topologies and coordinated control</li>
+              <li>Hybrid SiC/Si traction inverters</li>
+              <li>Intelligent fault-tolerant control and online condition monitoring</li>
+            </ul>
+          </section>
+
+          <section class="education" aria-labelledby="education-title">
             <h2 id="education-title">Education</h2>
             <div class="degree">
               <div class="degree-heading">
-                <h3><span>Ph.D.</span> in Electrical Engineering</h3>
+                <h3>Ph.D. in Electrical Engineering</h3>
                 <p><time datetime="2022-09">Sep. 2022</time> – <time datetime="2027-06">Jun. 2027</time> (expected)</p>
               </div>
               <p class="degree-info">
                 <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>, China
-                <span>Advised by <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=qfaMS6EAAAAJ" target="_blank" rel="noopener">Prof. Zedong Zheng</a></span>
+                <span>Advised by <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=qfaMS6EAAAAJ" target="_blank" rel="noopener">Prof. Zedong Zheng</a> <span class="fellow">(IEEE Fellow)</span></span>
                 <span>GPA 3.9/4.0</span>
               </p>
               <ul class="degree-honors">
@@ -78,7 +104,7 @@
             </div>
             <div class="degree">
               <div class="degree-heading">
-                <h3><span>B.Eng.</span> in Electrical Engineering and Automation</h3>
+                <h3>B.Eng. in Electrical Engineering and Automation</h3>
                 <p><time datetime="2018-09">Sep. 2018</time> – <time datetime="2022-06">Jun. 2022</time></p>
               </div>
               <p class="degree-info">
@@ -94,51 +120,26 @@
             </div>
           </section>
 
-          <section aria-labelledby="dissertation-title">
-            <h2 id="dissertation-title">Ph.D. Dissertation</h2>
-            <p class="dissertation">High-Performance Control of Multiphase Permanent-Magnet Synchronous Motors</p>
-          </section>
-
-          <section aria-labelledby="recognition-title">
-            <h2 id="recognition-title">Research &amp; Recognition</h2>
+          <section class="recognition" aria-labelledby="recognition-title">
+            <h2 id="recognition-title">Research &amp; recognition</h2>
             <div class="recognition-columns">
               <div>
                 <h3>First-author publications</h3>
                 <ul class="paper-totals">
-                  <li><a href="#journal-papers"><strong>4</strong> Journal papers</a> <span>3 IEEE TPEL · 1 IEEE TIE</span></li>
+                  <li><a href="#journal-papers"><strong>4</strong> Journal papers</a><span>3 IEEE TPEL · 1 IEEE TIE</span></li>
                   <li><a href="#conference-papers"><strong>7</strong> Conference papers</a></li>
                 </ul>
               </div>
               <div>
                 <h3>Selected honors</h3>
                 <ul class="honor-links">
-                  <li><a href="#icems-2023"><span>ICEMS 2023</span>Best Paper Award</a></li>
-                  <li><a href="#icems-2024"><span>ICEMS 2024</span>Student Paper Award</a></li>
-                  <li><a href="#iet-2026"><span>IET Hong Kong 2026</span>Best Innovation Award</a></li>
+                  <li><a href="#icems-2023"><span>ICEMS 2023</span> Best Paper Award</a></li>
+                  <li><a href="#icems-2024"><span>ICEMS 2024</span> Student Paper Award</a></li>
+                  <li><a href="#iet-2026"><span>IET Hong Kong 2026</span> Best Innovation Award</a></li>
                 </ul>
               </div>
             </div>
           </section>
-
-          <details class="profile-details">
-            <summary id="bio-title">Biography &amp; research interests</summary>
-            <p>
-              I ranked first among 241 students for three consecutive years at Shandong University and was
-              recommended for direct admission to the Ph.D. program at Tsinghua University.
-            </p>
-            <p>
-              I design and test high-power electric drives for transportation. My work combines control
-              theory, power converter design, condition monitoring, and experimental validation.
-            </p>
-            <h3>Research interests</h3>
-            <ul>
-              <li>High-performance control of multiphase motor drives</li>
-              <li>Fundamental–harmonic current decoupling using generalized symmetrical components and virtual phase shifting</li>
-              <li>Medium-voltage DC propulsion topologies and coordinated control</li>
-              <li>Hybrid SiC/Si traction inverters</li>
-              <li>Intelligent fault-tolerant control and online condition monitoring</li>
-            </ul>
-          </details>
         </div>
 
         <section class="section" id="publications" aria-labelledby="publications-title">
@@ -549,6 +550,6 @@
       <p>© 2026 Shusen Ni · Last updated December 2026</p>
     </footer>
 
-    <script src="script.js?v=academic-overview"></script>
+    <script src="script.js?v=profile-2"></script>
   </body>
 </html>

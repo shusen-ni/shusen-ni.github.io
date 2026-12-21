@@ -33,9 +33,15 @@ if (menuButton && topbar) {
   window.matchMedia("(max-width: 1040px)").addEventListener("change", closeMenu);
 }
 
+let activeHash;
 function setActiveNav(hash) {
+  if (activeHash === hash) return;
+  activeHash = hash;
   navLinks.forEach((link) => {
-    link.classList.toggle("active", link.getAttribute("href") === hash);
+    const active = link.getAttribute("href") === hash;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
   });
 }
 
@@ -86,34 +92,28 @@ homeLinks.forEach((link) => {
   });
 });
 
-window.addEventListener(
-  "scroll",
-  () => {
-    if (window.scrollY < 90) {
-      setActiveNav("#home");
-    }
-  },
-  { passive: true },
-);
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    const visible = entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-    if (!visible) return;
-
-    setActiveNav(`#${visible.target.id}`);
-  },
-  {
-    rootMargin: "-22% 0px -62% 0px",
-    threshold: [0.1, 0.25, 0.5],
-  },
-);
-
-sections.forEach((section) => observer.observe(section));
-
-if (window.scrollY < 90) {
-  setActiveNav("#home");
+// Track section starts, including sections much taller than the viewport.
+function updateActiveNav() {
+  const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+  const marker = Math.max(100, window.innerHeight * 0.2);
+  let current;
+  for (const section of sections) {
+    if (!atEnd && section.getBoundingClientRect().top > marker) break;
+    current = section;
+  }
+  setActiveNav(current ? `#${current.id}` : "#home");
 }
+
+let pendingFrame = 0;
+function scheduleNavUpdate() {
+  if (pendingFrame) return;
+  pendingFrame = requestAnimationFrame(() => {
+    pendingFrame = 0;
+    updateActiveNav();
+  });
+}
+
+window.addEventListener("scroll", scheduleNavUpdate, { passive: true });
+window.addEventListener("resize", scheduleNavUpdate);
+window.addEventListener("load", scheduleNavUpdate);
+updateActiveNav();
