@@ -425,8 +425,9 @@ a:hover {
 
 .degree-heading p {
   color: var(--muted);
-  font: 600 1rem/1.5 var(--font-ui);
+  font: 600 1em/1.5 var(--font-ui);
   font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
 }
 
 .degree .degree-info {
@@ -530,7 +531,7 @@ a:hover {
 .honor-links span,
 .paper-totals span {
   color: inherit;
-  font: 600 1.03125rem/1.45 "Segoe UI Semibold", var(--font-ui);
+  font: 600 1em/1.45 "Segoe UI Semibold", var(--font-ui);
   font-variant-numeric: lining-nums tabular-nums;
 }
 
@@ -557,11 +558,12 @@ a:hover {
 .paper-totals span {
   display: block;
   margin-top: 3px;
+  font-size: 1.03125rem;
 }
 
 .honor-links a {
   display: grid;
-  grid-template-columns: 10.25rem minmax(0, 1fr);
+  grid-template-columns: 11.5rem minmax(0, 1fr);
   gap: 0 12px;
   align-items: baseline;
   line-height: 1.45;
@@ -800,7 +802,6 @@ a:hover {
 .meta-line time,
 .project .role-line time {
   flex: none;
-  font-size: 1rem;
   font-weight: 500;
   color: var(--muted);
 }
@@ -1007,8 +1008,11 @@ a:hover {
   padding-top: 8px;
   margin-top: auto;
   color: var(--muted);
-  font-size: 1rem;
   line-height: 1.4;
+}
+
+.award-meta .award-distinction {
+  font-size: 1rem;
 }
 
 .award-meta time {
