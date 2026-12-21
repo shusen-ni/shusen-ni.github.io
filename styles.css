@@ -361,15 +361,15 @@ a:hover {
 
 .research-interests {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 32px;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 7px;
   line-height: 1.5;
 }
 
 .research-interests li {
   position: relative;
   padding-left: 20px;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .research-interests li::before {
@@ -643,14 +643,6 @@ a:hover {
 }
 
 @container (max-width: 37rem) {
-  .research-interests {
-    display: block;
-  }
-
-  .research-interests li + li {
-    margin-top: 7px;
-  }
-
   .profile-details p {
     font-size: 1.125rem;
   }
