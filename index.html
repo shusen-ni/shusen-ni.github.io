@@ -10,7 +10,7 @@
       name="description"
       content="Academic homepage of Shusen Ni, a Ph.D. candidate at Tsinghua University researching high-performance and fault-tolerant control of multiphase motor drives."
     />
-    <link rel="stylesheet" href="styles.css?v=prose-alignment-1" />
+    <link rel="stylesheet" href="styles.css?v=image-loading-1" />
   </head>
   <body id="home">
     <header class="topbar">
@@ -47,7 +47,10 @@
 
     <main class="layout">
       <aside class="sidebar" aria-label="Profile">
-        <img class="avatar" src="assets/profile-photo-web.jpg" width="900" height="900" decoding="async" fetchpriority="high" alt="Portrait of Shusen Ni" />
+        <picture>
+          <source type="image/avif" srcset="assets/portrait-480.avif" />
+          <img class="avatar" src="assets/profile-photo-web.jpg" width="900" height="900" decoding="async" fetchpriority="high" alt="Portrait of Shusen Ni" />
+        </picture>
         <h1>Shusen Ni</h1>
         <p class="position">Ph.D. Candidate</p>
         <a class="institution" href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>
@@ -174,10 +177,14 @@
           <h3 class="pub-group-heading" id="journal-papers">Journal Papers</h3>
 
           <article class="publication">
-            <figure class="pub-thumb" aria-hidden="true">
-              <img src="assets/publication-thumbs/shusen/j1-current-decoupling.png" alt="" loading="lazy" decoding="async" />
+            <a class="pub-thumb pub-preview" href="assets/publication-thumbs/shusen/j1-current-decoupling.png" target="_blank" rel="noopener" title="View the full-size figure for J1">
               <span>J1</span>
-            </figure>
+              <picture>
+                <source type="image/avif" srcset="assets/publication-thumbs/shusen/j1-current-decoupling-400.avif 400w, assets/publication-thumbs/shusen/j1-current-decoupling-680.avif 680w"
+                  sizes="(max-width: 616px) 340px, 198px" />
+                <img src="assets/publication-thumbs/shusen/j1-current-decoupling-small.jpg" width="480" height="220" fetchpriority="low" decoding="async" alt="Comparison of current decoupling methods for multiphase machines" />
+              </picture>
+            </a>
             <div class="pub-body">
               <h3><a href="https://ieeexplore.ieee.org/document/11655450">Fundamental Current Decoupling of Multiphase Machines Under Asymmetric Operation Using Generalized Symmetrical Components and Virtual Phase Shifting</a></h3>
               <p class="venue">IEEE Transactions on Power Electronics, vol.&nbsp;42, no.&nbsp;1, pp.&nbsp;121–126, Jan.&nbsp;2027</p>
@@ -187,10 +194,14 @@
           </article>
 
           <article class="publication">
-            <figure class="pub-thumb" aria-hidden="true">
-              <img src="assets/publication-thumbs/shusen/j2-voltage-balancing.png" alt="" loading="lazy" decoding="async" />
+            <a class="pub-thumb pub-preview" href="assets/publication-thumbs/shusen/j2-voltage-balancing.png" target="_blank" rel="noopener" title="View the full-size figure for J2">
               <span>J2</span>
-            </figure>
+              <picture>
+                <source type="image/avif" srcset="assets/publication-thumbs/shusen/j2-voltage-balancing-400.avif 400w, assets/publication-thumbs/shusen/j2-voltage-balancing-680.avif 680w"
+                  sizes="(max-width: 616px) 340px, 198px" />
+                <img src="assets/publication-thumbs/shusen/j2-voltage-balancing-small.jpg" width="480" height="369" fetchpriority="low" decoding="async" alt="Six-phase drive topology and DC-link capacitor voltage balancing" />
+              </picture>
+            </a>
             <div class="pub-body">
               <h3><a href="https://ieeexplore.ieee.org/document/11204736">Topology and Voltage-Balancing Control of Novel Asymmetrical Six-Phase OEW-PMSM Drives Toward Higher DC-Link Voltage Applications</a></h3>
               <p class="venue">IEEE Transactions on Power Electronics, vol. 41, no. 3, pp. 3182-3186, Mar. 2026</p>
@@ -200,10 +211,14 @@
           </article>
 
           <article class="publication">
-            <figure class="pub-thumb" aria-hidden="true">
-              <img src="assets/publication-thumbs/shusen/j3-current-derating.png" alt="" loading="lazy" decoding="async" />
+            <a class="pub-thumb pub-preview" href="assets/publication-thumbs/shusen/j3-current-derating.png" target="_blank" rel="noopener" title="View the full-size figure for J3">
               <span>J3</span>
-            </figure>
+              <picture>
+                <source type="image/avif" srcset="assets/publication-thumbs/shusen/j3-current-derating-400.avif 400w, assets/publication-thumbs/shusen/j3-current-derating-680.avif 680w"
+                  sizes="(max-width: 616px) 340px, 198px" />
+                <img src="assets/publication-thumbs/shusen/j3-current-derating-small.jpg" width="480" height="329" fetchpriority="low" decoding="async" alt="Phase current derating in a multiphase motor with unequal current limits" />
+              </picture>
+            </a>
             <div class="pub-body">
               <h3><a href="https://ieeexplore.ieee.org/document/10740483">An Online Optimal Phase Current Derating Method With Arbitrary Current Limits for Multiphase Motors in Subnormal Health</a></h3>
               <p class="venue">IEEE Transactions on Industrial Electronics, vol. 72, no. 5, pp. 4651-4660, May 2025</p>
@@ -213,10 +228,14 @@
           </article>
 
           <article class="publication">
-            <figure class="pub-thumb" aria-hidden="true">
-              <img src="assets/publication-thumbs/shusen/j4-hybrid-sic-si-inverter.png" alt="" loading="lazy" decoding="async" />
+            <a class="pub-thumb pub-preview" href="assets/publication-thumbs/shusen/j4-hybrid-sic-si-inverter.png" target="_blank" rel="noopener" title="View the full-size figure for J4">
               <span>J4</span>
-            </figure>
+              <picture>
+                <source type="image/avif" srcset="assets/publication-thumbs/shusen/j4-hybrid-sic-si-inverter-400.avif 400w, assets/publication-thumbs/shusen/j4-hybrid-sic-si-inverter-680.avif 680w"
+                  sizes="(max-width: 616px) 340px, 198px" />
+                <img src="assets/publication-thumbs/shusen/j4-hybrid-sic-si-inverter-small.jpg" width="480" height="242" fetchpriority="low" decoding="async" alt="Hybrid SiC/Si traction inverter for multiphase marine propulsion" />
+              </picture>
+            </a>
             <div class="pub-body">
               <h3><a href="https://ieeexplore.ieee.org/document/10613480">Control Strategy of a Hybrid SiC-Si Traction Inverter for Direct-Drive Multiphase PMSMs in Marine Propulsion</a></h3>
               <p class="venue">IEEE Transactions on Power Electronics, vol. 39, no. 12, pp. 16400-16414, Dec. 2024</p>
@@ -228,7 +247,11 @@
           <article class="publication publication-citation" id="j5">
             <a class="pub-thumb pub-preview" href="assets/publication-thumbs/shusen/j5-vsl-aln.png?v=6" target="_blank" rel="noopener" title="View the three-level OEW-PMSM drive and adaptive linear neuron controller at full size">
               <span>J5</span>
-              <img src="assets/publication-thumbs/shusen/j5-vsl-aln-preview.png" width="1028" height="338" loading="lazy" decoding="async" alt="Left: a three-level inverter feeding a six-phase open-end-winding PMSM. Right: an adaptive linear neuron controller for harmonic suppression and a PI loop for the fundamental current." />
+              <picture>
+                <source type="image/avif" srcset="assets/publication-thumbs/shusen/j5-vsl-aln-400.avif 400w, assets/publication-thumbs/shusen/j5-vsl-aln-680.avif 680w"
+                  sizes="(max-width: 616px) 340px, 198px" />
+                <img src="assets/publication-thumbs/shusen/j5-vsl-aln-small.jpg" width="480" height="158" fetchpriority="low" decoding="async" alt="Left: a three-level inverter feeding a six-phase open-end-winding PMSM. Right: an adaptive linear neuron controller for harmonic suppression and a PI loop for the fundamental current." />
+              </picture>
             </a>
             <div class="pub-body">
               <h3>A Variable-Step and Leakage-Based Adaptive Linear Neuron for Harmonic Current Suppression in Six-Phase OEW-PMSM Drives</h3>
@@ -242,7 +265,11 @@
           <article class="publication publication-citation" id="j6">
             <a class="pub-thumb pub-preview" href="assets/publication-thumbs/shusen/j6-foil-wound-transformer.png?v=4" target="_blank" rel="noopener" title="View the transformer prototype and open-circuit impedance spectrum at full size">
               <span>J6</span>
-              <img src="assets/publication-thumbs/shusen/j6-foil-wound-transformer.png?v=4" width="1376" height="560" loading="lazy" decoding="async" alt="Foil-wound transformer prototype on the left. On the right, solid blue and dashed red curves compare calculated and measured open-circuit input impedance magnitude versus frequency." />
+              <picture>
+                <source type="image/avif" srcset="assets/publication-thumbs/shusen/j6-foil-wound-transformer-400.avif 400w, assets/publication-thumbs/shusen/j6-foil-wound-transformer-680.avif 680w"
+                  sizes="(max-width: 616px) 340px, 198px" />
+                <img src="assets/publication-thumbs/shusen/j6-foil-wound-transformer-small.jpg" width="480" height="195" fetchpriority="low" decoding="async" alt="Foil-wound transformer prototype on the left. On the right, solid blue and dashed red curves compare calculated and measured open-circuit input impedance magnitude versus frequency." />
+              </picture>
             </a>
             <div class="pub-body">
               <h3>Parasitic Parameter Based Equivalent Circuit Modeling of Foil-Wound High-Frequency Transformers</h3>
@@ -379,7 +406,7 @@
               <li>Developed an online per-phase resistance monitoring method and active phase-current derating strategies for <span class="achievement-emphasis">intelligent fault-tolerant control</span> of multiphase motor drives.</li>
             </ul>
             <figure class="project-figure">
-              <a href="assets/publication-thumbs/Project/NSFC_project.png" target="_blank" rel="noopener" aria-label="Open the full-resolution NSFC project image">
+              <a href="assets/publication-thumbs/Project/nsfc-full.jpg" target="_blank" rel="noopener" aria-label="Open the full-resolution NSFC project image">
                 <picture>
                   <source type="image/avif"
                     srcset="assets/publication-thumbs/Project/nsfc-400.avif 400w,
@@ -387,10 +414,10 @@
                             assets/publication-thumbs/Project/nsfc-960.avif 960w,
                             assets/publication-thumbs/Project/nsfc-1240.avif 1240w"
                     sizes="(max-width: 560px) calc(100vw - 30px), (max-width: 660px) calc(100vw - 42px), 618px" />
-                  <img src="assets/publication-thumbs/Project/nsfc.jpg" width="800" height="654" loading="lazy" decoding="async" alt="Hybrid bridge-leg inverter prototype, multiphase motor test benches, and validation platform developed for the NSFC Key Joint Fund Project" />
+                  <img src="assets/publication-thumbs/Project/nsfc.jpg" width="800" height="654" fetchpriority="low" decoding="async" alt="Hybrid bridge-leg inverter prototype, multiphase motor test benches, and validation platform developed for the NSFC Key Joint Fund Project" />
                 </picture>
               </a>
-              <figcaption>Prototype and motor-test validation platform.</figcaption>
+              <figcaption>Prototype and motor-test validation platform. <a href="assets/publication-thumbs/Project/NSFC_project.png" target="_blank" rel="noopener">Original PNG</a></figcaption>
             </figure>
           </article>
 
@@ -404,7 +431,7 @@
               <li>Successfully deployed and validated the control system on five prototype vehicles and obtained <span class="achievement-emphasis">vehicle type approval</span> from China’s Ministry of Industry and Information Technology (MIIT).</li>
             </ul>
             <figure class="project-figure">
-              <a href="assets/publication-thumbs/Project/KEYR&amp;D_Project.png" target="_blank" rel="noopener" aria-label="Open the full-resolution National Key R&amp;D project image">
+              <a href="assets/publication-thumbs/Project/key-rd-full.jpg" target="_blank" rel="noopener" aria-label="Open the full-resolution National Key R&amp;D project image">
                 <picture>
                   <source type="image/avif"
                     srcset="assets/publication-thumbs/Project/key-rd-400.avif 400w,
@@ -412,10 +439,10 @@
                             assets/publication-thumbs/Project/key-rd-960.avif 960w,
                             assets/publication-thumbs/Project/key-rd-1240.avif 1240w"
                     sizes="(max-width: 560px) calc(100vw - 30px), (max-width: 660px) calc(100vw - 42px), 618px" />
-                  <img src="assets/publication-thumbs/Project/key-rd.jpg" width="800" height="551" loading="lazy" decoding="async" alt="In-wheel motor prototype, bench testing, vehicle-level integration, and prototype vehicle validation for the National Key Research and Development Program of China" />
+                  <img src="assets/publication-thumbs/Project/key-rd.jpg" width="800" height="551" fetchpriority="low" decoding="async" alt="In-wheel motor prototype, bench testing, vehicle-level integration, and prototype vehicle validation for the National Key Research and Development Program of China" />
                 </picture>
               </a>
-              <figcaption>In-wheel motor prototype, bench testing, and vehicle-level integration.</figcaption>
+              <figcaption>In-wheel motor prototype, bench testing, and vehicle-level integration. <a href="assets/publication-thumbs/Project/KEYR&amp;D_Project.png" target="_blank" rel="noopener">Original PNG</a></figcaption>
             </figure>
           </article>
 
@@ -597,6 +624,6 @@
       <p>© 2026 Shusen Ni · Last updated December 2026</p>
     </footer>
 
-    <script src="script.js?v=project-previews-1"></script>
+    <script src="script.js?v=image-loading-1"></script>
   </body>
 </html>

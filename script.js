@@ -11,12 +11,27 @@ const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 const menuButton = document.querySelector(".menu-toggle");
 const topbar = document.querySelector(".topbar-inner");
 
-// A failed network request does not trigger <picture>'s format fallback.
-// Remove the AVIF source once so the browser can load the smaller JPEG instead.
-for (const img of document.querySelectorAll(".project-figure picture img")) {
-  const useJpeg = () => img.parentElement.querySelector("source")?.remove();
-  if (img.complete && !img.naturalWidth) useJpeg();
-  else img.addEventListener("error", useJpeg, { once: true });
+// Browsers pick supported formats but do not switch on a failed request.
+// Use the JPEG fallback, then retry it just once after a transient interruption.
+for (const img of document.querySelectorAll("picture img")) {
+  function recoverImage() {
+    const source = img.parentElement.querySelector("source");
+    if (source && img.currentSrc !== img.src) {
+      source.remove();
+      return;
+    }
+    img.removeEventListener("error", recoverImage);
+    const retry = () => {
+      if (img.naturalWidth) return;
+      const url = new URL(img.src);
+      url.searchParams.set("retry", "1");
+      img.src = url.href;
+    };
+    if (navigator.onLine) setTimeout(retry, 1500);
+    else window.addEventListener("online", retry, { once: true });
+  }
+  img.addEventListener("error", recoverImage);
+  if (img.complete && !img.naturalWidth) recoverImage();
 }
 
 if (menuButton && topbar) {

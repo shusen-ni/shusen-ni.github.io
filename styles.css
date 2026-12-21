@@ -720,12 +720,18 @@ a:hover {
   box-shadow: 0 6px 15px rgb(63 81 181 / 14%);
 }
 
+.pub-thumb picture,
 .pub-thumb img {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.pub-thumb img {
   padding: 23px 3px 3px;
   object-fit: contain;
+  font: 0.875rem/1.25 var(--font-ui);
+  color: #26368f;
 }
 
 .pub-thumb span {
@@ -858,7 +864,7 @@ a:hover {
   margin: 22px auto 7px;
 }
 
-.project-figure a {
+.project-figure > a {
   display: block;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
@@ -874,8 +880,8 @@ a:hover {
   transition: transform 180ms ease;
 }
 
-.project-figure a:hover img,
-.project-figure a:focus-visible img {
+.project-figure > a:hover img,
+.project-figure > a:focus-visible img {
   transform: scale(1.012);
 }
 
@@ -885,6 +891,11 @@ a:hover {
   font-size: 1rem;
   line-height: 1.45;
   text-align: center;
+}
+
+.project-figure figcaption a {
+  margin-left: 0.45em;
+  white-space: nowrap;
 }
 
 .mentoring-list .mentee-affiliation {
