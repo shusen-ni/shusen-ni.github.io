@@ -797,7 +797,8 @@ a:hover {
   color: var(--accent-strong);
 }
 
-.meta-line time {
+.meta-line time,
+.project .role-line time {
   flex: none;
   font-size: 1rem;
   font-weight: 500;
@@ -812,27 +813,30 @@ a:hover {
   --entry-title-size: 1.3125rem;
 }
 
-:is(.project, .timeline-item) .meta-line {
+.timeline-item .meta-line {
   align-items: baseline;
 }
 
-:is(.project, .timeline-item) .meta-line > span,
+.timeline-item .meta-line > span,
 :is(.project, .timeline-item) > h3 {
   font-size: var(--entry-title-size);
 }
 
-:is(.project, .timeline-item) .meta-line > span {
+.timeline-item .meta-line > span {
   line-height: 1.32;
   text-wrap: balance;
 }
 
-.project h3 {
-  text-wrap: balance;
+.project-funder {
+  margin-bottom: 7px;
+  font: 700 var(--entry-title-size)/1.32 var(--font-ui);
+  color: var(--accent-strong);
 }
 
-.project .meta-line > .project-funder {
-  font-weight: 600;
-  letter-spacing: -0.02em;
+.project-funder,
+.project h3 {
+  text-wrap: balance;
+  letter-spacing: -0.01em;
 }
 
 .project .title-phrase {
@@ -854,6 +858,11 @@ a:hover {
 }
 
 .project .role-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 16px;
   margin: 0 0 9px;
   font: 600 1em/1.4 var(--font-ui);
   color: var(--accent-strong);
