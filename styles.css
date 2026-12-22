@@ -379,35 +379,59 @@ a:hover {
 }
 
 .degree {
+  --degree-gap: 22px;
+  --honors-line-height: 1.45;
+  --timeline-end: calc(var(--honors-line-height) * 0.5em);
   position: relative;
   margin-left: 5px;
   padding-left: 22px;
 }
 
 .degree + .degree {
-  margin-top: 22px;
+  margin-top: var(--degree-gap);
 }
 
-.degree:has(+ .degree)::before {
+.degree::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.75em;
-  height: calc(100% + 22px);
+  top: calc(0.5em + 5px);
+  bottom: calc(-1 * var(--degree-gap));
   width: 1px;
   background: var(--line);
 }
 
-.degree::after {
+.degree + .degree::before {
+  top: 0;
+}
+
+.degree:last-child::before {
+  bottom: var(--timeline-end);
+}
+
+.degree-heading::before {
   content: "";
   position: absolute;
+  box-sizing: border-box;
   top: 0.5em;
   left: -4.5px;
-  width: 6px;
-  height: 6px;
+  width: 10px;
+  height: 10px;
   border: 2px solid var(--accent);
   border-radius: 50%;
   background: var(--bg);
+}
+
+.degree:last-child::after {
+  content: "";
+  position: absolute;
+  left: 0.5px;
+  bottom: var(--timeline-end);
+  transform: translate(-50%, 50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .degree-heading {
@@ -439,7 +463,7 @@ a:hover {
   grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   margin-top: 9px;
-  line-height: 1.45;
+  line-height: var(--honors-line-height);
 }
 
 .degree-honors h4 {
